@@ -13,7 +13,7 @@ export default function Legal() {
                             En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y Comercio Electrónico, a continuación, se exponen los datos identificativos del titular de la web.
                         </p>
                         <p>
-                            [Placeholder para razón social, NIF, domicilio, datos registrales y de colegiación del Procurador David Lozano Portela].
+                            [David Lozano Portela].
                         </p>
                     </div>
 

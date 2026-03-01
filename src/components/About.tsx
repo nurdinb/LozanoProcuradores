@@ -8,7 +8,7 @@ export default function About() {
 
             <div className="container mx-auto px-6 lg:px-12 flex flex-col lg:flex-row gap-16 items-center">
                 <div className="lg:w-1/2">
-                    <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-graphite mb-6">Dirección Letrada</h2>
+                    <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-graphite mb-6">Dirección</h2>
                     <p className="text-lg text-graphite/80 mb-6 leading-relaxed">
                         <strong>David Lozano Portela</strong>, Procurador de los Tribunales. Graduado en Derecho con Máster en Abogacía por la UIB. Colegiado nº 351 del Ilustre Colegio de Procuradores de las Islas Baleares.
                     </p>
