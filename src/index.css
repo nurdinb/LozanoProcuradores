@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --color-stone: #fafafa;
+  --color-graphite: #18181b;
+  --color-gold: #1e293b;
+  --color-copper: #334155;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-stone);
+    color: var(--color-graphite);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: #fff;
+  }
+}
