@@ -1,77 +1,150 @@
 import { motion } from 'framer-motion';
-import { Quote } from 'lucide-react';
+import { Star } from 'lucide-react';
 
 const reviews = [
     {
         id: 1,
-        quote: "Delegar nuestros procedimientos en el partido judicial de Ibiza a Lozano Procuradores es sinónimo de tranquilidad absoluta. Son proactivos, la comunicación es inmediata y su control de los plazos procesales es impecable.",
+        quote: "Garantiza el control absoluto. Proactividad inmediata y un dominio impecable de los tiempos procesales que nos ahorra sorpresas.",
         author: "Socio Director",
-        company: "Despacho de Abogados en Madrid"
+        company: "Despacho de Abogados, Madrid",
+        time: "Hace 2 meses",
+        initials: "SD"
     },
     {
         id: 2,
-        quote: "En ejecuciones complejas necesitas a alguien resolutivo sobre el terreno. Su asistencia en lanzamientos en Eivissa nos ha ahorrado meses de paralización. Un despacho indispensable para operar en Baleares.",
-        author: "Responsable de Procesal Civil",
-        company: "Firma Legal en Barcelona"
+        quote: "Eficiencia milimétrica.",
+        author: "Letratado Interno",
+        company: "Entidad Financiera, Baleares",
+        time: "Hace 1 semana",
+        initials: "LI"
     },
     {
         id: 3,
-        quote: "La agilidad con la que diligencian exhortos y mandamientos ante los registros no la hemos encontrado en otros profesionales. Presentación de escritos rápida y sin fisuras a través de LexNET.",
-        author: "Dirección Letrada",
-        company: "Despacho en Valencia"
+        quote: "Su asistencia presencial en lanzamientos complejos ha evitado meses de paralización en nuestros expedientes hipotecarios.",
+        author: "Dpto. Procesal Civil",
+        company: "Firma Legal, Barcelona",
+        time: "Hace 3 meses",
+        initials: "PC"
     },
     {
         id: 4,
-        quote: "Gestionan nuestro volumen de procedimientos monitorios en Ibiza con una precisión quirúrgica. Liquidación de tasas y control de señalamientos que nos permite centrarnos en la estrategia legal.",
-        author: "Letrado Interno",
-        company: "Entidad Financiera"
+        quote: "Llevamos colaborando 3 años ininterrumpidos.La comunicación es fluida, directa y 100% técnica.",
+        author: "Dirección Letrada",
+        company: "Bufete Corporativo, Valencia",
+        time: "Hace 5 meses",
+        initials: "DL"
+    },
+    {
+        id: 5,
+        quote: "Confiar la tasación de costas y liquidación de aranceles a su equipo nos ha liberado de una carga administrativa enorme.",
+        author: "Abogada Asociada",
+        company: "Despacho Multidisciplinar, Ibiza",
+        time: "Colaboradores desde 2023",
+        initials: "AA"
+    },
+    {
+        id: 6,
+        quote: "Conocen perfectamente el criterio de los juzgados locales. Un seguro de vida.",
+        author: "Letrado Senior",
+        company: "Firma de Litigación, Bilbao",
+        time: "Hace 4 meses",
+        initials: "LS"
+    },
+    {
+        id: 7,
+        quote: "Extraen lo urgente al momento, revisan los embargos y señalan los defectos antes de que terminen los plazos.",
+        author: "Coordinador Jurídico",
+        company: "Fondo de Recuperación, Madrid",
+        time: "Hace 1 mes",
+        initials: "CJ"
+    },
+    {
+        id: 8,
+        quote: "Impecable gestión de mandamientos de pago. Absoluta transparencia y provisión de fondos detallada al céntimo. Muy recomendables.",
+        author: "Director Financiero",
+        company: "Despacho Penalista, Sevilla",
+        time: "Hace 6 meses",
+        initials: "DF"
+    },
+    {
+        id: 9,
+        quote: "Asumen carteras masivas sin degradar la atención, sus reportes nos permite tener el estado real de 120 procedimientos actualizados cada viernes.",
+        author: "Responsable de Recuperaciones",
+        company: "Aseguradora Nacional",
+        time: "Colaboradores desde 2021",
+        initials: "RR"
     }
 ];
 
 export default function Reviews() {
     return (
-        <section className="bg-eggshell py-32 relative overflow-hidden">
+        <section className="bg-eggshell py-24 md:py-32 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-[40vw] h-[100%] bg-blue-slate/5 -skew-x-12 translate-x-24 hidden lg:block z-0"></div>
+
             <div className="container mx-auto px-6 lg:px-12 relative z-10 max-w-7xl">
+
+                {/* Header Asimétrico YLaw */}
                 <motion.div
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0, x: -50 }}
+                    whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
                     transition={{ duration: 1, ease: "easeOut" }}
+                    className="mb-20 lg:mb-32 lg:w-8/12"
                 >
-                    <div className="mb-20 text-center">
-                        <span className="text-dusty-denim uppercase tracking-widest text-sm font-semibold block mb-4">
-                            Experiencia Letrada
-                        </span>
-                        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-ink-black">
-                            Lo que dicen de nosotros.
-                        </h2>
-                    </div>
-
-                    {/* 4 Review Cards Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-                        {reviews.map((review, index) => (
-                            <motion.div
-                                key={review.id}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, margin: "-50px" }}
-                                transition={{ duration: 0.7, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                                className="bg-white border border-blue-slate/20 p-10 lg:p-14 hover:border-blue-slate/40 hover:shadow-xl transition-all duration-500 rounded-sm group flex flex-col h-full"
-                            >
-                                <Quote className="w-8 h-8 text-blue-slate mb-8 group-hover:scale-110 transition-transform duration-300" />
-                                <blockquote className="flex-grow">
-                                    <p className="text-xl lg:text-2xl text-ink-black font-light leading-relaxed mb-10">
-                                        "{review.quote}"
-                                    </p>
-                                </blockquote>
-                                <div className="border-t border-ink-black/10 pt-8 mt-auto">
-                                    <p className="text-ink-black font-bold text-lg">{review.author}</p>
-                                    <p className="text-dusty-denim font-medium">{review.company}</p>
-                                </div>
-                            </motion.div>
-                        ))}
-                    </div>
+                    <span className="text-dusty-denim uppercase tracking-widest text-sm font-semibold mb-6 flex items-center gap-4">
+                        <div className="w-12 h-px bg-dusty-denim"></div>
+                        Trayectoria Testada
+                    </span>
+                    <h2 className="text-[3.5rem] sm:text-[4.5rem] lg:text-[6rem] font-bold tracking-tighter text-ink-black leading-[0.85] uppercase">
+                        Reputación <br />
+                        <span className="text-blue-slate italic font-serif lowercase font-light ml-[10%] block mt-2">Operativa.</span>
+                    </h2>
+                    <p className="mt-8 text-xl text-ink-black/80 font-light max-w-2xl leading-relaxed">
+                        Fidelidad institucional pura. Directorios, firmas y entidades confían en nuestra eficacia resolutiva sobre el terreno balear.
+                    </p>
                 </motion.div>
+
+                {/* Grid de Reseñas "Estilo Maps" */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                    {reviews.map((review, index) => (
+                        <motion.div
+                            key={review.id}
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, margin: "-50px" }}
+                            transition={{ duration: 0.6, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                            className="bg-white p-8 border border-ink-black/5 rounded-2xl shadow-sm hover:shadow-xl hover:border-blue-slate/20 transition-all duration-300 flex flex-col h-full"
+                        >
+                            {/* Header de la tarjeta (Avatar + Info) */}
+                            <div className="flex justify-between items-start mb-6">
+                                <div className="flex gap-4 items-center">
+                                    <div className="w-12 h-12 rounded-full bg-deep-space text-eggshell flex items-center justify-center font-bold text-lg flex-shrink-0">
+                                        {review.initials}
+                                    </div>
+                                    <div>
+                                        <h4 className="font-bold text-ink-black text-sm leading-tight">{review.author}</h4>
+                                        <span className="text-dusty-denim text-xs font-medium">{review.company}</span>
+                                    </div>
+                                </div>
+                                <span className="text-ink-black/40 text-xs font-medium whitespace-nowrap bg-eggshell px-2 py-1 rounded-md">
+                                    {review.time}
+                                </span>
+                            </div>
+
+                            {/* Estrellas */}
+                            <div className="flex gap-1 mb-4 text-[#F5B041]">
+                                {[1, 2, 3, 4, 5].map((s) => (
+                                    <Star key={s} className="w-4 h-4 fill-current" />
+                                ))}
+                            </div>
+
+                            {/* Contenido/Quote */}
+                            <p className="text-ink-black/80 font-light leading-relaxed flex-grow text-[0.95rem]">
+                                {review.quote}
+                            </p>
+                        </motion.div>
+                    ))}
+                </div>
             </div>
         </section>
     );
