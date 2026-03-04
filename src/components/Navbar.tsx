@@ -94,31 +94,31 @@ export default function Navbar() {
 
             {/* Mobile Menu */}
             {isMobileMenuOpen && (
-                <div className="md:hidden absolute top-full left-0 w-full bg-eggshell shadow-lg py-4 px-6 flex flex-col gap-4">
-                    <Link to="/" className="text-ink-black font-medium py-2 hover:text-blue-slate">Inicio</Link>
-                    <Link to="/el-despacho" className="text-ink-black font-medium py-2 hover:text-blue-slate">El Despacho</Link>
-                    <Link to="/servicios" className="text-ink-black font-medium py-2 hover:text-blue-slate">Servicios</Link>
+                <div className="md:hidden absolute top-full left-0 w-full bg-ink-black shadow-lg py-4 px-6 flex flex-col gap-4">
+                    <Link to="/" className="text-eggshell font-medium py-2 hover:text-blue-slate">Inicio</Link>
+                    <Link to="/el-despacho" className="text-eggshell font-medium py-2 hover:text-blue-slate">El Despacho</Link>
+                    <Link to="/servicios" className="text-eggshell font-medium py-2 hover:text-blue-slate">Servicios</Link>
 
                     {/* Mobile Especialidades */}
                     <button
                         onClick={() => setIsSpecialtiesOpen(!isSpecialtiesOpen)}
-                        className="text-ink-black font-medium py-2 text-left flex items-center gap-1 hover:text-blue-slate"
+                        className="text-eggshell font-medium py-2 text-left flex items-center gap-1 hover:text-blue-slate"
                     >
                         Especialidades
                         <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isSpecialtiesOpen ? 'rotate-180' : ''}`} />
                     </button>
                     {isSpecialtiesOpen && (
                         <div className="pl-4 flex flex-col gap-2">
-                            <Link to="/bancos-y-seguros" className="text-deep-space font-medium py-1.5 text-sm hover:text-blue-slate">
+                            <Link to="/bancos-y-seguros" className="text-eggshell/80 font-medium py-1.5 text-sm hover:text-white">
                                 Bancos y Seguros
                             </Link>
-                            <Link to="/ministerio-justicia" className="text-deep-space font-medium py-1.5 text-sm hover:text-blue-slate">
+                            <Link to="/ministerio-justicia" className="text-eggshell/80 font-medium py-1.5 text-sm hover:text-white">
                                 Recursos Procesales
                             </Link>
                         </div>
                     )}
 
-                    <motion.a whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} href="/#contacto" className="text-eggshell bg-ink-black font-medium py-2 text-center rounded-md mt-2">Contactar</motion.a>
+                    <motion.a whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} href="/#contacto" className="text-ink-black bg-eggshell font-medium py-2 text-center rounded-md mt-2">Contactar</motion.a>
                 </div>
             )}
         </nav>

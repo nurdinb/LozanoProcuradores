@@ -86,7 +86,7 @@ export default function ColegioProcuradores() {
 
                             <div className="flex-shrink-0 text-center border-l border-white/10 md:pl-16 w-full md:w-auto mt-8 md:mt-0 pt-8 md:pt-0 border-t md:border-t-0">
                                 <span className="text-dusty-denim font-bold tracking-widest uppercase text-xs mb-2 block">Número de Colegiado</span>
-                                <span className="text-7xl font-bold tracking-tighter text-white">351</span>
+                                <span className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter text-white">351</span>
                                 <span className="text-blue-slate font-bold tracking-widest uppercase text-xs mt-2 block">ICPIB - Eivissa</span>
                             </div>
                         </div>

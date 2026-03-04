@@ -126,7 +126,7 @@ export default function Services() {
             <section className="px-6 md:px-12 lg:px-24 py-32 bg-deep-space text-center relative overflow-hidden">
                 <div className="absolute inset-0 bg-blue-slate/10 mix-blend-overlay"></div>
                 <div className="max-w-4xl mx-auto relative z-10">
-                    <h2 className="text-5xl md:text-7xl font-bold tracking-tighter text-white mb-10 leading-[0.9] uppercase">
+                    <h2 className="text-4xl md:text-5xl lg:text-7xl font-bold tracking-tighter text-white mb-10 leading-[0.9] uppercase">
                         ¿Listo para delegar la carga <span className="text-dusty-denim italic lowercase font-serif font-light">procesal?</span>
                     </h2>
                     <motion.a

@@ -9,7 +9,7 @@ export default function Legal() {
                 path="/legal"
             />
             <section className="px-6 md:px-12 lg:px-24 py-32 max-w-4xl mx-auto">
-                <h1 className="text-5xl md:text-6xl font-bold tracking-tighter mb-12 uppercase">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter mb-12 uppercase">
                     Información Legal
                 </h1>
 

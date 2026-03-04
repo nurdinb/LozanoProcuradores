@@ -1,5 +1,5 @@
 import { motion, type Variants } from 'framer-motion';
-import { Building2, Clock, BarChart3, ShieldCheck, FileText, Landmark, ArrowRight } from 'lucide-react';
+import { Building2, Zap, BarChart, ShieldCheck, FileText, Landmark, ArrowRight } from 'lucide-react';
 import SEO from '../components/SEO';
 
 const containerVariants: Variants = {
@@ -19,19 +19,19 @@ const itemVariants: Variants = {
 
 const advantages = [
     {
-        icon: <Clock className="w-10 h-10 text-blue-slate" strokeWidth={1.5} />,
-        title: "Control Masivo de Plazos",
-        description: "Procesamos cientos de expedientes simultáneos con un sistema de alertas que garantiza cero preclusiones. Cada plazo queda monitorizado desde la notificación hasta el vencimiento."
+        icon: <Zap className="w-10 h-10 text-blue-slate" strokeWidth={1.5} />,
+        title: "Ejecuciones Masivas",
+        description: "Escalabilidad asegurada para grandes volúmenes. Control absoluto desde la notificación al remate."
     },
     {
-        icon: <BarChart3 className="w-10 h-10 text-blue-slate" strokeWidth={1.5} />,
-        title: "Tasa de Éxito en Notificaciones",
-        description: "Nuestra tasa de localización y notificación efectiva supera la media del sector. Agotamos todas las vías antes de recurrir a la publicación edictal, optimizando tiempos y costes."
+        icon: <BarChart className="w-10 h-10 text-blue-slate" strokeWidth={1.5} />,
+        title: "Control LexNET",
+        description: "Monitorización diaria y rigurosa de notificaciones. Cero preclusiones garantizadas siempre."
     },
     {
         icon: <ShieldCheck className="w-10 h-10 text-blue-slate" strokeWidth={1.5} />,
-        title: "Reporte en Tiempo Real",
-        description: "Dashboard de seguimiento con actualización continua del estado de cada procedimiento. Su departamento jurídico tiene visibilidad total sin necesidad de llamadas ni correos de seguimiento."
+        title: "Reporte en 24h",
+        description: "Actualizaciones de estado ágiles y precisas. Visibilidad total sin burocracia ni esperas."
     }
 ];
 
@@ -82,7 +82,7 @@ export default function BancosSeguros() {
                     </motion.div>
 
                     <motion.h1
-                        className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter mb-10 leading-[0.9] uppercase"
+                        className="text-4xl md:text-5xl lg:text-7xl font-bold tracking-tighter mb-10 leading-[0.9] uppercase"
                         variants={itemVariants}
                     >
                         Agilidad Procesal<br />para Entidades<br />
@@ -195,7 +195,7 @@ export default function BancosSeguros() {
                     viewport={{ once: true, margin: "-100px" }}
                     transition={{ duration: 0.7 }}
                 >
-                    <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tighter mb-8 uppercase">
+                    <h2 className="text-4xl md:text-5xl lg:text-7xl font-bold tracking-tighter mb-8 uppercase">
                         ¿Gestionamos su cartera en Baleares?
                     </h2>
                     <p className="text-xl md:text-2xl font-light text-dusty-denim mb-12 max-w-2xl mx-auto leading-relaxed">
