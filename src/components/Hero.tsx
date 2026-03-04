@@ -37,7 +37,7 @@ export default function Hero() {
                     <motion.div variants={itemVariants} className="mb-10 md:mb-16">
                         <span className="inline-flex items-center gap-2 px-4 py-2 bg-ink-black text-eggshell font-bold text-xs md:text-sm tracking-widest uppercase shadow-xl shadow-ink-black/10">
                             <span className="w-2.5 h-2.5 rounded-full bg-dusty-denim animate-pulse"></span>
-                            Procurador Colegiado ICPIB nº 351
+                            Procurador de los Tribunales
                         </span>
                     </motion.div>
 
@@ -93,7 +93,7 @@ export default function Hero() {
                             <motion.a
                                 whileHover={{ scale: 1.02, x: 5 }}
                                 whileTap={{ scale: 0.98 }}
-                                href="mailto:infoprocurador@lozanoabogacia.com"
+                                href="mailto:sa.david.lozano@gmail.com"
                                 className="group flex items-center justify-between w-full p-6 sm:p-8 bg-ink-black text-eggshell font-bold uppercase tracking-widest text-sm shadow-2xl hover:bg-deep-space transition-all duration-300"
                             >
                                 <span>Delegar Caso</span>

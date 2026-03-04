@@ -50,7 +50,7 @@ export default function About() {
                 </div>
 
                 <div className="lg:w-1/2 relative mt-12 lg:mt-0">
-                    <div className="aspect-[4/3] md:aspect-video rounded-2xl overflow-hidden shadow-2xl relative group">
+                    <div className="aspect-[4/3] md:aspect-video rounded-2xl overflow-hidden shadow-2xl relative group mb-8">
                         <img
                             src="/david-lozano.jpeg"
                             alt="David Lozano Portela - Procurador"
@@ -61,14 +61,24 @@ export default function About() {
                                 target.src = '/david-lozano.jpeg';
                             }}
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-ink-black/90 via-ink-black/20 to-transparent flex items-end p-8 md:p-12">
-                            <div>
-                                <h3 className="text-2xl md:text-3xl font-light text-eggshell mb-4 max-w-lg">"El nexo imprescindible entre el ciudadano y la Justicia"</h3>
-                                <div className="w-12 h-px bg-dusty-denim"></div>
-                            </div>
-                        </div>
                     </div>
-                    <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl border border-ink-black/5 flex items-center gap-4">
+
+                    {/* Google Maps Embed - High Contrast Style */}
+                    <div className="rounded-2xl overflow-hidden shadow-xl border border-ink-black/10 relative h-[300px] sm:h-[400px]">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3103.55106263544!2d1.4293806!3d38.9113605!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1299415413063f97%3A0xe104fc81a17dc580!2sAv.%20d&#39;Ignasi%20Wallis%2C%2021%2C%2007800%20Eivissa%2C%20Illes%2C%20Baleares!5e0!3m2!1ses!2ses!4v1709581234567!5m2!1ses!2ses"
+                            width="100%"
+                            height="100%"
+                            style={{ border: 0, filter: 'grayscale(60%) contrast(1.1)' }}
+                            allowFullScreen={false}
+                            loading="lazy"
+                            referrerPolicy="no-referrer-when-downgrade"
+                            title="Mapa de Ubicación Lozano Procuradores"
+                        ></iframe>
+                    </div>
+
+                    {/* Floating Badge (Moved to bottom of map) */}
+                    <div className="absolute bottom-[-1.5rem] left-6 bg-white p-6 rounded-2xl shadow-xl border border-ink-black/5 flex items-center gap-4 z-10">
                         <div className="w-12 h-12 bg-eggshell rounded-full flex items-center justify-center text-blue-slate font-bold">
                             IBZ
                         </div>
