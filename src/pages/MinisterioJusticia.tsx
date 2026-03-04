@@ -1,5 +1,6 @@
 import { motion, type Variants } from 'framer-motion';
 import { ArrowUpRight, Scale, MonitorCheck, Landmark } from 'lucide-react';
+import SEO from '../components/SEO';
 
 const containerVariants: Variants = {
     hidden: { opacity: 0 },
@@ -18,19 +19,19 @@ const itemVariants: Variants = {
 
 const cards = [
     {
-        icon: <MonitorCheck className="w-12 h-12 mb-8 text-gold" strokeWidth={1.5} />,
+        icon: <MonitorCheck className="w-12 h-12 mb-8 text-blue-slate" strokeWidth={1.5} />,
         title: "LexNET &\nJusticia Digital",
         description: "Integración total con las plataformas del Ministerio para notificaciones inmediatas, presentación telemática y traslados de copias garantizados.",
         link: "https://lexnetjusticia.gob.es/"
     },
     {
-        icon: <Scale className="w-12 h-12 mb-8 text-gold" strokeWidth={1.5} />,
+        icon: <Scale className="w-12 h-12 mb-8 text-blue-slate" strokeWidth={1.5} />,
         title: "Tasas\nJudiciales",
         description: "Gestión y liquidación ágil de los modelos oficiales (730, 696) y consignaciones judiciales a través del Ministerio de Justicia y entidades bancarias.",
         link: "#"
     },
     {
-        icon: <Landmark className="w-12 h-12 mb-8 text-gold" strokeWidth={1.5} />,
+        icon: <Landmark className="w-12 h-12 mb-8 text-blue-slate" strokeWidth={1.5} />,
         title: "Sedes Judiciales\nde Ibiza",
         description: "Conexión directa con los juzgados de Avenida Ignacio Wallis, Cetis y resto de sedes en las Islas Baleares, actuando de forma presencial y efectiva.",
         link: "#"
@@ -39,7 +40,12 @@ const cards = [
 
 export default function MinisterioJusticia() {
     return (
-        <div className="bg-zinc-50 min-h-screen text-graphite overflow-hidden pt-24 selection:bg-gold/30 selection:text-graphite">
+        <div className="bg-eggshell min-h-screen text-ink-black overflow-hidden pt-24">
+            <SEO
+                title="Justicia Digital y Recursos Procesales"
+                description="LexNET, tasas judiciales y conexión directa con sedes judiciales de Ibiza y Baleares. Integración total con la Administración de Justicia."
+                path="/ministerio-justicia"
+            />
             <section className="px-6 md:px-12 lg:px-24 py-32">
                 <motion.div
                     className="max-w-7xl mx-auto"
@@ -52,40 +58,33 @@ export default function MinisterioJusticia() {
                     {/* Header */}
                     <motion.div className="mb-24 md:mb-32" variants={itemVariants}>
                         <h1 className="text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tighter mb-8 leading-[0.85] uppercase">
-                            Conectados<br />
-                            <span className="text-zinc-400">con la</span><br />
-                            Justicia Digital.
+                            Recursos<br />
+                            <span className="text-dusty-denim">Procesales.</span>
                         </h1>
-                        <p className="text-2xl md:text-3xl font-light text-zinc-600 max-w-4xl mt-12 leading-relaxed">
-                            No es solo burocracia, es un hub de operaciones.
-                            Integramos tecnología e inmediatez para acceder a todos los servicios de la Administración de Justicia en un tiempo récord.
+                        <p className="text-2xl md:text-3xl font-light text-deep-space/80 max-w-3xl leading-snug">
+                            Pasarela directa con la Administración de Justicia española. Legalidad telemática inquebrantable.
                         </p>
                     </motion.div>
 
-                    {/* Interactive Cards Grid */}
+                    {/* Resources Grid */}
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                         {cards.map((card, idx) => (
                             <motion.a
                                 href={card.link}
+                                target={card.link !== "#" ? "_blank" : "_self"}
+                                rel="noopener noreferrer"
                                 key={idx}
-                                className="group block bg-white border border-zinc-200 p-12 hover:-translate-y-4 hover:border-gold hover:shadow-2xl transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] relative"
+                                className="group bg-white border border-ink-black/10 p-10 hover:bg-ink-black hover:text-white transition-colors duration-500 relative overflow-hidden"
                                 variants={itemVariants}
                             >
-                                {/* Arrow Icon hover indication */}
-                                <ArrowUpRight className="absolute top-8 right-8 w-8 h-8 text-zinc-300 group-hover:text-gold group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" strokeWidth={1} />
-
+                                <ArrowUpRight className="absolute top-8 right-8 w-6 h-6 text-ink-black/30 group-hover:text-eggshell/50 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" />
                                 {card.icon}
-
-                                <h3 className="text-3xl lg:text-4xl font-bold tracking-tight mb-8 whitespace-pre-line leading-tight">
+                                <h3 className="text-3xl md:text-4xl font-bold tracking-tight mb-6 whitespace-pre-line leading-none">
                                     {card.title}
                                 </h3>
-
-                                <p className="text-lg text-zinc-600 font-light leading-relaxed mb-8">
+                                <p className="text-deep-space/70 group-hover:text-eggshell/70 font-light text-lg leading-relaxed transition-colors duration-500">
                                     {card.description}
                                 </p>
-
-                                {/* Simulated Loading/Accent Bar */}
-                                <div className="h-1 w-12 bg-zinc-200 group-hover:w-full group-hover:bg-gold transition-all duration-500 ease-out" />
                             </motion.a>
                         ))}
                     </div>

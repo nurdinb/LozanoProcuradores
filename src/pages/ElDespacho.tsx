@@ -1,5 +1,6 @@
 import { motion, type Variants } from 'framer-motion';
 import { Scale, GraduationCap, MapPin } from 'lucide-react';
+import SEO from '../components/SEO';
 
 const containerVariants: Variants = {
     hidden: { opacity: 0 },
@@ -18,7 +19,12 @@ const itemVariants: Variants = {
 
 export default function ElDespacho() {
     return (
-        <div className="bg-white min-h-screen text-graphite overflow-hidden pt-24">
+        <div className="bg-eggshell min-h-screen text-ink-black overflow-hidden pt-24">
+            <SEO
+                title="El Despacho — David Lozano Portela"
+                description="Conoce al procurador David Lozano Portela. Despacho de procuración procesal en Ibiza con enfoque en eficacia, cercanía y máxima diligencia."
+                path="/el-despacho"
+            />
             {/* Hero Section */}
             <section className="px-6 md:px-12 lg:px-24 pt-20 pb-32">
                 <motion.div
@@ -33,11 +39,11 @@ export default function ElDespacho() {
                         variants={itemVariants}
                     >
                         Humanos<br />antes que<br />
-                        <span className="text-zinc-400">Procuradores.</span>
+                        <span className="text-dusty-denim">Procuradores.</span>
                     </motion.h1>
 
                     <motion.p
-                        className="text-2xl md:text-3xl font-light text-zinc-600 max-w-3xl leading-snug mt-12"
+                        className="text-2xl md:text-3xl font-light text-deep-space/80 max-w-3xl leading-snug mt-12"
                         variants={itemVariants}
                     >
                         Eficacia procesal en Ibiza con nombre y apellidos.
@@ -46,35 +52,25 @@ export default function ElDespacho() {
             </section>
 
             {/* Asymmetrical Layout: Photo + Bio & Credentials */}
-            <section className="px-6 md:px-12 lg:px-24 py-24 border-t-8 border-graphite bg-zinc-50">
+            <section className="px-6 md:px-12 lg:px-24 py-24 border-t-8 border-ink-black bg-white">
                 <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-16 lg:gap-24">
 
                     {/* Left Column: Photo Placeholder */}
                     <motion.div
                         className="w-full lg:w-5/12 relative aspect-[3/4] overflow-hidden"
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+                        initial={{ opacity: 0, x: -50 }}
+                        whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true, margin: "-100px" }}
+                        transition={{ duration: 0.8, ease: "easeOut" }}
                     >
-                        <div className="absolute inset-0 bg-zinc-800 flex items-center justify-center">
-                            {/* Future image goes here */}
-                            <span className="text-zinc-600 uppercase tracking-widest text-sm font-medium">
-                                [Fotografía de David Lozano]
-                            </span>
+                        <div className="absolute inset-0 bg-ink-black flex flex-col items-center justify-center p-8 text-center border-4 border-eggshell">
+                            <span className="text-blue-slate text-xl font-light uppercase tracking-widest mb-4">David Lozano Portela</span>
+                            <div className="w-12 h-px bg-dusty-denim mb-4"></div>
+                            <span className="text-eggshell/60 text-sm tracking-wider">Procurador de los Tribunales</span>
                         </div>
-
-                        {/* Animating reveal mask */}
-                        <motion.div
-                            className="absolute inset-0 bg-white"
-                            initial={{ height: "100%" }}
-                            whileInView={{ height: "0%" }}
-                            transition={{ duration: 1.2, ease: [0.77, 0, 0.175, 1], delay: 0.2 }}
-                            viewport={{ once: true, margin: "-100px" }}
-                        />
                     </motion.div>
 
-                    {/* Right Column: Bio & Credentials */}
+                    {/* Right Column: Content */}
                     <motion.div
                         className="w-full lg:w-7/12 flex flex-col justify-center"
                         variants={containerVariants}
@@ -82,49 +78,62 @@ export default function ElDespacho() {
                         whileInView="show"
                         viewport={{ once: true, margin: "-100px" }}
                     >
-                        <motion.h2
-                            className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-10 leading-none"
-                            variants={itemVariants}
-                        >
-                            DAVID LOZANO<br />
-                            <span className="text-zinc-400 font-light">PORTELA</span>
+                        <motion.h2 className="text-4xl lg:text-5xl font-bold tracking-tighter mb-8 text-ink-black" variants={itemVariants}>
+                            Sobre la Dirección
                         </motion.h2>
 
-                        <motion.div variants={itemVariants} className="flex flex-col gap-6 mb-16 max-w-2xl">
-                            <p className="text-xl md:text-2xl font-light text-zinc-600 leading-relaxed">
-                                David Lozano Portela dirige este despacho ofreciendo cercanía y una eficacia implacable ante los tribunales. Su profundo compromiso asegura que cada caso proceda ininterrumpidamente, sin la frialdad de los trámites legales obsoletos.
+                        {/* Extended Bio */}
+                        <motion.div className="space-y-6 text-lg lg:text-xl font-light text-deep-space/80 leading-relaxed mb-12" variants={itemVariants}>
+                            <p>
+                                Soy <strong>David Lozano Portela</strong>, Graduado en Derecho por la Universidad de las Islas Baleares (UIB) y con Máster Universitario en Abogacía por la misma institución. Como profesional colegiado perteneciente al <strong>Ilustre Colegio de Procuradores de las Islas Baleares (nº 351)</strong>, rijo mi labor bajo los más estrictos códigos deontológicos.
                             </p>
-                            <p className="text-lg md:text-xl font-light text-zinc-600 leading-relaxed">
-                                La complejidad de los juzgados en las Islas Baleares exige una representación procesal presencial y diligente. Lideramos un equipo altamente cualificado en el área procesal. Nuestro conocimiento de la Ley de Enjuiciamiento Civil y nuestra total integración con LexNET nos permite anticiparnos a los plazos, evitar preclusiones y garantizar que la dirección letrada reciba las notificaciones de forma inmediata y clasificada.
+                            <p>
+                                Mi trayectoria jurídica me ha permitido comprender que la procuración moderna no puede limitarse al "traslado" sistemático de escritos. Nuestro despacho en Eivissa (Avenida Ignacio Wallis) no es un simple buzón procesal; es un nodo de gestión donde estudiamos, anticipamos y facilitamos la labor de la dirección letrada.
                             </p>
-                            <p className="text-lg md:text-xl font-light text-zinc-600 leading-relaxed">
-                                Actuamos en todos los partidos judiciales de Ibiza y Formentera, siendo el nexo de confianza para despachos de la península y del extranjero.
+                            <p>
+                                Cada expediente se asume con pleno conocimiento técnico y procesal. Creemos firmemente que la eficacia resolutiva ante las sedes judiciales requiere inmediatez, una lectura legal profunda y un compromiso absoluto con los intereses de nuestros clientes y despachos colaboradores.
                             </p>
                         </motion.div>
 
-                        {/* Credentials Minimal Grid */}
-                        <motion.div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12" variants={itemVariants}>
+                        {/* Credentials List */}
+                        <div className="space-y-8">
+                            <motion.div className="flex items-start gap-6 border-b border-ink-black/10 pb-6" variants={itemVariants}>
+                                <div className="mt-1">
+                                    <GraduationCap className="w-8 h-8 text-blue-slate" strokeWidth={1.5} />
+                                </div>
+                                <div>
+                                    <h3 className="text-2xl font-bold text-ink-black mb-2">Formación Jurídica Integral</h3>
+                                    <p className="text-deep-space/70 font-light leading-relaxed">
+                                        Graduado en Derecho y Máster en Abogacía (UIB). Capacidad técnica superior para el estudio de expedientes y acompañamiento estratégico.
+                                    </p>
+                                </div>
+                            </motion.div>
 
-                            <div className="flex flex-col gap-4 border-l-2 border-gold pl-6">
-                                <GraduationCap className="w-8 h-8 text-graphite/40" strokeWidth={1.5} />
-                                <h3 className="text-2xl md:text-3xl font-bold tracking-tight">Graduado en<br />Derecho</h3>
-                            </div>
+                            <motion.div className="flex items-start gap-6 border-b border-ink-black/10 pb-6" variants={itemVariants}>
+                                <div className="mt-1">
+                                    <Scale className="w-8 h-8 text-blue-slate" strokeWidth={1.5} />
+                                </div>
+                                <div>
+                                    <h3 className="text-2xl font-bold text-ink-black mb-2">Colegiación Oficial</h3>
+                                    <p className="text-deep-space/70 font-light leading-relaxed">
+                                        Ilustre Colegio de Procuradores de las Islas Baleares (Colegiado nº 351). Máximas garantías deontológicas.
+                                    </p>
+                                </div>
+                            </motion.div>
 
-                            <div className="flex flex-col gap-4 border-l-2 border-gold pl-6">
-                                <Scale className="w-8 h-8 text-graphite/40" strokeWidth={1.5} />
-                                <h3 className="text-2xl md:text-3xl font-bold tracking-tight">Máster en Abogacía<br /><span className="text-zinc-400 font-light">por la UIB</span></h3>
-                            </div>
-
-                            <div className="flex flex-col gap-4 border-l-2 border-gold pl-6 md:col-span-2">
-                                <MapPin className="w-8 h-8 text-graphite/40" strokeWidth={1.5} />
-                                <h3 className="text-2xl md:text-3xl font-bold tracking-tight max-w-lg">
-                                    Actuación en <span className="text-gold">todos los partidos judiciales</span> de las Islas Baleares.
-                                </h3>
-                            </div>
-
-                        </motion.div>
+                            <motion.div className="flex items-start gap-6 pb-6" variants={itemVariants}>
+                                <div className="mt-1">
+                                    <MapPin className="w-8 h-8 text-blue-slate" strokeWidth={1.5} />
+                                </div>
+                                <div>
+                                    <h3 className="text-2xl font-bold text-ink-black mb-2">Presencia en el Partido Judicial</h3>
+                                    <p className="text-deep-space/70 font-light leading-relaxed">
+                                        Ubicación in situ en Ibiza (Av. Ignacio Wallis) para gestión directa, ágil e interpersonal en sede judicial.
+                                    </p>
+                                </div>
+                            </motion.div>
+                        </div>
                     </motion.div>
-
                 </div>
             </section>
         </div>

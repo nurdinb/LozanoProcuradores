@@ -11,12 +11,19 @@ import ElDespacho from './pages/ElDespacho';
 import ColegioProcuradores from './pages/ColegioProcuradores';
 import MinisterioJusticia from './pages/MinisterioJusticia';
 import Legal from './pages/Legal';
+import BancosSeguros from './pages/BancosSeguros.tsx';
 import PageTransition from './components/PageTransition';
 import Reviews from './components/Reviews';
+import SEO from './components/SEO';
 
 function HomePage() {
   return (
     <PageTransition>
+      <SEO
+        title="Procurador en Ibiza y Formentera"
+        description="Lozano Procuradores: representación procesal premium en Ibiza y Baleares. Control absoluto de plazos, notificaciones y tramitación procesal para direcciones letradas exigentes."
+        path="/"
+      />
       <Hero />
       <ServicesGrid />
       <SEOHighlights />
@@ -30,9 +37,9 @@ function App() {
   const location = useLocation();
 
   return (
-    <div className="font-sans min-h-screen selection:bg-gold/20 selection:text-graphite flex flex-col relative overflow-hidden">
+    <div className="font-sans min-h-screen selection:bg-blue-slate/20 selection:text-ink-black flex flex-col relative overflow-hidden bg-eggshell text-ink-black">
       <Navbar />
-      <div className="flex-grow flex flex-col items-center">
+      <main className="flex-grow flex flex-col items-center">
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<HomePage />} />
@@ -41,9 +48,10 @@ function App() {
             <Route path="/colegio-procuradores" element={<PageTransition><ColegioProcuradores /></PageTransition>} />
             <Route path="/ministerio-justicia" element={<PageTransition><MinisterioJusticia /></PageTransition>} />
             <Route path="/legal" element={<PageTransition><Legal /></PageTransition>} />
+            <Route path="/bancos-y-seguros" element={<PageTransition><BancosSeguros /></PageTransition>} />
           </Routes>
         </AnimatePresence>
-      </div>
+      </main>
       <Footer />
     </div>
   );

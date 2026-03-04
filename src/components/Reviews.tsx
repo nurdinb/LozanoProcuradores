@@ -1,6 +1,5 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Quote } from 'lucide-react';
 
 const reviews = [
     {
@@ -11,101 +10,66 @@ const reviews = [
     },
     {
         id: 2,
-        quote: "Teníamos un lanzamiento complicado en Eivissa y su asistencia fue clave. Resolutivos sobre el terreno y siempre un paso por delante en la gestión administrativa. Nuestro despacho de referencia en Baleares.",
-        author: "Abogada Especialista en Civil",
-        company: "Barcelona"
+        quote: "En ejecuciones complejas necesitas a alguien resolutivo sobre el terreno. Su asistencia en lanzamientos en Eivissa nos ha ahorrado meses de paralización. Un despacho indispensable para operar en Baleares.",
+        author: "Responsable de Procesal Civil",
+        company: "Firma Legal en Barcelona"
     },
     {
         id: 3,
-        quote: "La agilidad con la que diligencian exhortos y mandamientos no la hemos visto en otros profesionales. Presentación de escritos rápida y sin fisuras.",
+        quote: "La agilidad con la que diligencian exhortos y mandamientos ante los registros no la hemos encontrado en otros profesionales. Presentación de escritos rápida y sin fisuras a través de LexNET.",
         author: "Dirección Letrada",
         company: "Despacho en Valencia"
+    },
+    {
+        id: 4,
+        quote: "Gestionan nuestro volumen de procedimientos monitorios en Ibiza con una precisión quirúrgica. Liquidación de tasas y control de señalamientos que nos permite centrarnos en la estrategia legal.",
+        author: "Letrado Interno",
+        company: "Entidad Financiera"
     }
 ];
 
 export default function Reviews() {
-    const [currentIndex, setCurrentIndex] = useState(0);
-
-    const nextReview = () => {
-        setCurrentIndex((prev) => (prev === reviews.length - 1 ? 0 : prev + 1));
-    };
-
-    const prevReview = () => {
-        setCurrentIndex((prev) => (prev === 0 ? reviews.length - 1 : prev - 1));
-    };
-
     return (
-        <section className="bg-zinc-950 py-32 relative overflow-hidden flex flex-col items-center justify-center min-h-[70vh]">
-            {/* Background Decorative Quote */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.02] pointer-events-none">
-                <Quote className="w-[40rem] h-[40rem] text-white" />
-            </div>
-
-            <div className="container mx-auto px-6 lg:px-12 relative z-10 max-w-5xl">
+        <section className="bg-eggshell py-32 relative overflow-hidden">
+            <div className="container mx-auto px-6 lg:px-12 relative z-10 max-w-7xl">
                 <motion.div
                     initial={{ opacity: 0, y: 40 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
                     transition={{ duration: 1, ease: "easeOut" }}
                 >
-                    <div className="mb-16 flex items-center gap-4 border-b border-white/10 pb-8">
-                        <Quote className="w-8 h-8 text-gold" />
-                        <span className="text-zinc-500 uppercase tracking-widest text-sm font-semibold">
+                    <div className="mb-20 text-center">
+                        <span className="text-dusty-denim uppercase tracking-widest text-sm font-semibold block mb-4">
                             Experiencia Letrada
                         </span>
+                        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-ink-black">
+                            Lo que dicen de nosotros.
+                        </h2>
                     </div>
 
-                    <div className="relative min-h-[300px] md:min-h-[250px] flex items-center">
-                        <AnimatePresence mode="wait">
+                    {/* 4 Review Cards Grid */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                        {reviews.map((review, index) => (
                             <motion.div
-                                key={currentIndex}
-                                initial={{ opacity: 0, x: 20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                exit={{ opacity: 0, x: -20 }}
-                                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                                className="w-full"
+                                key={review.id}
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, margin: "-50px" }}
+                                transition={{ duration: 0.7, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                                className="bg-white border border-blue-slate/20 p-10 lg:p-14 hover:border-blue-slate/40 hover:shadow-xl transition-all duration-500 rounded-sm group flex flex-col h-full"
                             >
-                                <blockquote className="mb-10">
-                                    <p className="text-2xl md:text-3xl lg:text-4xl text-slate-50 font-light leading-relaxed md:leading-relaxed lg:leading-relaxed">
-                                        "{reviews[currentIndex].quote}"
+                                <Quote className="w-8 h-8 text-blue-slate mb-8 group-hover:scale-110 transition-transform duration-300" />
+                                <blockquote className="flex-grow">
+                                    <p className="text-xl lg:text-2xl text-ink-black font-light leading-relaxed mb-10">
+                                        "{review.quote}"
                                     </p>
                                 </blockquote>
-                                <div>
-                                    <p className="text-white font-medium text-lg">{reviews[currentIndex].author}</p>
-                                    <p className="text-zinc-500">{reviews[currentIndex].company}</p>
+                                <div className="border-t border-ink-black/10 pt-8 mt-auto">
+                                    <p className="text-ink-black font-bold text-lg">{review.author}</p>
+                                    <p className="text-dusty-denim font-medium">{review.company}</p>
                                 </div>
                             </motion.div>
-                        </AnimatePresence>
-                    </div>
-
-                    {/* Slider Controls */}
-                    <div className="mt-16 flex items-center gap-6">
-                        <button
-                            onClick={prevReview}
-                            className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-white hover:bg-white/5 transition-all duration-300"
-                            aria-label="Testimonio anterior"
-                        >
-                            <ChevronLeft className="w-5 h-5 stroke-[1.5]" />
-                        </button>
-                        <button
-                            onClick={nextReview}
-                            className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-white hover:bg-white/5 transition-all duration-300"
-                            aria-label="Siguiente testimonio"
-                        >
-                            <ChevronRight className="w-5 h-5 stroke-[1.5]" />
-                        </button>
-
-                        <div className="ml-4 flex gap-2">
-                            {reviews.map((_, index) => (
-                                <button
-                                    key={index}
-                                    onClick={() => setCurrentIndex(index)}
-                                    className={`h-px transition-all duration-500 ${index === currentIndex ? 'w-8 bg-gold' : 'w-4 bg-white/20 hover:bg-white/50'
-                                        }`}
-                                    aria-label={`Ir al testimonio ${index + 1}`}
-                                />
-                            ))}
-                        </div>
+                        ))}
                     </div>
                 </motion.div>
             </div>

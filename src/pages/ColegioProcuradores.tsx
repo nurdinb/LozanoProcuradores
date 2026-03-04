@@ -1,5 +1,6 @@
 import { motion, type Variants } from 'framer-motion';
 import { ShieldCheck, ExternalLink } from 'lucide-react';
+import SEO from '../components/SEO';
 
 const containerVariants: Variants = {
     hidden: { opacity: 0 },
@@ -18,7 +19,12 @@ const itemVariants: Variants = {
 
 export default function ColegioProcuradores() {
     return (
-        <div className="bg-zinc-900 min-h-screen text-white overflow-hidden pt-24 selection:bg-gold/30">
+        <div className="bg-deep-space min-h-screen text-eggshell overflow-hidden pt-24 selection:bg-blue-slate/50">
+            <SEO
+                title="Ética y Colegiación — ICPIB nº 351"
+                description="Procurador colegiado nº 351 en el Ilustre Colegio de Procuradores de las Islas Baleares. Transparencia, deontología y excelencia profesional."
+                path="/colegio-procuradores"
+            />
             <section className="px-6 md:px-12 lg:px-24 py-32 flex flex-col justify-center min-h-[80vh]">
 
                 <motion.div
@@ -30,8 +36,8 @@ export default function ColegioProcuradores() {
                 >
                     {/* Subtle Institutional Header */}
                     <motion.div variants={itemVariants} className="flex items-center gap-4 mb-12">
-                        <ShieldCheck className="w-10 h-10 text-gold" strokeWidth={1.5} />
-                        <h2 className="text-xl md:text-2xl font-light tracking-widest uppercase text-zinc-400">
+                        <ShieldCheck className="w-10 h-10 text-dusty-denim" strokeWidth={1.5} />
+                        <h2 className="text-xl md:text-2xl font-light tracking-widest uppercase text-blue-slate">
                             Legitimidad y Ética
                         </h2>
                     </motion.div>
@@ -42,44 +48,50 @@ export default function ColegioProcuradores() {
                         variants={itemVariants}
                     >
                         Avalados<br />por la<br />
-                        <span className="text-zinc-500">Excelencia<br />Colegial.</span>
+                        <span className="text-dusty-denim">Excelencia<br />Colegial.</span>
                     </motion.h1>
 
                     <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-start">
 
                         {/* Context Text */}
                         <motion.p
-                            className="text-2xl md:text-3xl font-light text-zinc-300 leading-snug w-full lg:w-1/2"
+                            className="text-2xl md:text-3xl font-light text-eggshell/80 leading-snug w-full lg:w-1/2"
                             variants={itemVariants}
                         >
-                            Actuamos bajo el estricto código deontológico del <span className="font-medium text-white">Ilustre Colegio de Procuradores de las Islas Baleares (ICPIB)</span>. Garantizamos transparencia total y máxima exigencia profesional en cada actuación procesal encomendada.
+                            Pertenecer al Ilustre Colegio de Procuradores de las Islas Baleares no es un mero trámite; es el compromiso absoluto con un código deontológico estricto que rige cada una de nuestras actuaciones procesales.
                         </motion.p>
 
-                        {/* The Badge Block */}
+                        {/* Data Card */}
                         <motion.div
-                            className="w-full lg:w-1/2 bg-zinc-800/50 border border-zinc-700 p-12 lg:p-16 flex flex-col gap-12"
+                            className="w-full lg:w-1/2 bg-ink-black/20 border border-blue-slate/20 p-10 lg:p-12 hover:border-blue-slate/50 transition-colors duration-500"
                             variants={itemVariants}
                         >
-                            <div>
-                                <span className="text-zinc-500 text-sm font-bold tracking-widest uppercase block mb-4">
-                                    Registro Oficial
-                                </span>
-                                <span className="text-7xl md:text-8xl font-black tracking-tighter text-gold">
-                                    Nº 351
-                                </span>
-                                <h3 className="text-3xl font-bold mt-4">Colegiado Ejerciente</h3>
+                            <div className="mb-8">
+                                <span className="text-dusty-denim text-sm uppercase tracking-widest font-semibold block mb-2">Procurador Colegiado</span>
+                                <span className="text-3xl font-light">David Lozano Portela</span>
                             </div>
 
-                            {/* Call to Action Button */}
+                            <div className="grid grid-cols-2 gap-8 mb-10">
+                                <div>
+                                    <span className="text-blue-slate text-sm uppercase tracking-widest block mb-1">Nº Colegiado</span>
+                                    <span className="text-xl font-bold text-eggshell">351</span>
+                                </div>
+                                <div>
+                                    <span className="text-blue-slate text-sm uppercase tracking-widest block mb-1">Entidad</span>
+                                    <span className="text-xl font-bold text-eggshell">ICPIB</span>
+                                </div>
+                            </div>
+
                             <a
-                                href="#"
-                                className="group flex items-center justify-between w-full md:w-max gap-8 px-8 py-5 border-2 border-zinc-600 hover:border-gold hover:text-gold transition-colors"
+                                href="https://www.procuradoresbaleares.com/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 text-dusty-denim hover:text-eggshell transition-colors font-medium border-b border-dusty-denim/30 hover:border-eggshell pb-1"
                             >
-                                <span className="text-lg font-bold tracking-wider uppercase">Verificar Colegiación</span>
-                                <ExternalLink className="w-6 h-6 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                                Verificar en el Colegio Oficial
+                                <ExternalLink className="w-4 h-4" />
                             </a>
                         </motion.div>
-
                     </div>
 
                 </motion.div>
