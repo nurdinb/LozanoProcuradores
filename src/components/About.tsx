@@ -66,7 +66,7 @@ export default function About() {
                     {/* Google Maps Embed - High Contrast Style */}
                     <div className="rounded-2xl overflow-hidden shadow-xl border border-ink-black/10 relative h-[300px] sm:h-[400px]">
                         <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3103.55106263544!2d1.4293806!3d38.9113605!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1299415413063f97%3A0xe104fc81a17dc580!2sAv.%20d&#39;Ignasi%20Wallis%2C%2021%2C%2007800%20Eivissa%2C%20Illes%2C%20Baleares!5e0!3m2!1ses!2ses!4v1709581234567!5m2!1ses!2ses"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1551.789182061247!2d1.4293806!3d38.9113605!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1299415413063f97%3A0xe104fc81a17dc580!2sAv.%20d%27Ignasi%20Wallis%2C%2021%2C%20Planta%202%2C%20Despacho%20204%2C%2007800%20Eivissa%2C%20Illes%2C%20Baleares!5e0!3m2!1ses!2ses!4v1709581234567!5m2!1ses!2ses"
                             width="100%"
                             height="100%"
                             style={{ border: 0, filter: 'grayscale(60%) contrast(1.1)' }}
