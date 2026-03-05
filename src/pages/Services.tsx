@@ -59,11 +59,11 @@ export default function Services() {
                             <span className="text-dusty-denim font-bold tracking-widest uppercase text-xs mb-8 block lg:text-eggshell mix-blend-difference">
                                 Catálogo Operativo
                             </span>
-                            <h1 className="text-[4rem] sm:text-[5.5rem] md:text-[7rem] lg:text-[8rem] font-bold tracking-tighter mb-8 leading-[0.85] uppercase lg:text-eggshell mix-blend-difference">
+                            <h2 className="text-[4rem] sm:text-[5.5rem] md:text-[7rem] lg:text-[8rem] font-bold tracking-tighter mb-8 leading-[0.85] uppercase lg:text-eggshell mix-blend-difference">
                                 Alta<br />
                                 <span className="text-dusty-denim italic font-serif lowercase font-light ml-[10%] block mt-2">precisión</span>
                                 Jurídica.
-                            </h1>
+                            </h2>
                         </motion.div>
                     </div>
 
