@@ -6,7 +6,7 @@ interface SEOProps {
     path?: string;
 }
 
-const BASE_URL = 'https://www.lozanoprocuradores.com';
+const BASE_URL = 'https://lozanoprocuradores.com';
 const SITE_NAME = 'Lozano Procuradores';
 
 export default function SEO({ title, description, path = '' }: SEOProps) {
